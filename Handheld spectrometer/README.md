@@ -98,13 +98,13 @@ The "3D" directory in the project files contains two model files that can be use
 ```bash
 conda create -n SpDevice-PC python=3.12
 conda activate SpDevice-PC
-pip install PyQT5 pyqtgraph pyqt5-tools
+pip install PyQT5 pyqtgraph pyqt5-tools pandas
 ```
 
 **Installation using Python environment:**
 
 ```bash
-pip install PyQT5 pyqtgraph pyqt5-tools
+pip install PyQT5 pyqtgraph pyqt5-tools pandas
 ```
 
 ### 5.3 Starting the Software

@@ -100,13 +100,13 @@
 ```bash
 conda create -n SpDevice-PC python=3.12
 conda activate SpDevice-PC
-pip install PyQT5 pyqtgraph pyqt5-tools
+pip install PyQT5 pyqtgraph pyqt5-tools pandas
 ```
 
 **使用Python环境安装：**
 
 ```bash
-pip install PyQT5 pyqtgraph pyqt5-tools
+pip install PyQT5 pyqtgraph pyqt5-tools pandas
 ```
 
 ### 5.3 启动软件
