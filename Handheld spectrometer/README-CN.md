@@ -1,5 +1,5 @@
-# 智能光谱仪系统 - 完整搭建与使用指南
-
+# 智能光谱仪系统 - 搭建与使用指南
+[README-EN](https://gitlab.igem.org/2025/software-tools/yau-china/-/blob/main/Handheld%20spectrometer/README.md?ref_type=heads)
 ## 1. 硬件组件清单
 
 请按以下清单准备搭建所需的各个模块：
@@ -122,6 +122,7 @@ python Spectrometer_v2_PC.py
 ### 6.1 基础操作
 
 设备可直接实时采集并显示光谱数据于OLED屏幕。
+![device_data](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/Handheld%20spectrometer/pic/data.jpg?ref_type=heads)
 
 ### 6.2 高级功能
 
