@@ -42,7 +42,8 @@
 ### 3.2 外壳制作
 
 项目文件的“3D”目录中提供了两个模型文件，可用于制作设备外壳，提升产品化外观。
-| ![body](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/Handheld%20spectrometer/pic/Hardware.png?ref_type=heads) | ![head](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/Handheld%20spectrometer/pic/Hardware.png?ref_type=heads) |
+| ![body](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/Handheld%20spectrometer/pic/body.png?ref_type=heads) | ![head](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/Handheld%20spectrometer/pic/head.png?ref_type=heads) |
+|:---:|:---:|
 
 ## 4. 设备程序烧录
 
