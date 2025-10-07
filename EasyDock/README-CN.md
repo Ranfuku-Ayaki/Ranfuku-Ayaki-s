@@ -1,5 +1,5 @@
 # EasyDock - 分子对接自动化工具
-[README-EN]()
+[README-EN](https://gitlab.igem.org/2025/software-tools/yau-china/-/blob/main/EasyDock/README.md)
 
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
