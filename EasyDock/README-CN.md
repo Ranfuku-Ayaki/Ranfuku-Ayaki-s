@@ -1,4 +1,6 @@
 # EasyDock - 分子对接自动化工具
+[README-EN]()
+
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -35,7 +37,8 @@ EasyDock 是一个本地化的分子对接自动化工具，修改自Free_Cloud_
 - **3D 交互视图**: 基于 Web 的 3D 分子查看器
 - **PyMOL 会话**: 专业的结构生物学分析会话文件
 
-![dock]()
+![dock](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/EasyDock/pic/dock.png)
+![result](https://gitlab.igem.org/2025/software-tools/yau-china/-/raw/main/EasyDock/pic/result.png)
 
 ## 🚀 快速开始
 
