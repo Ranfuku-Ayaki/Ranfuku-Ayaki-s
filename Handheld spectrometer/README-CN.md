@@ -1,5 +1,6 @@
 # 智能光谱仪系统 - 搭建与使用指南
 [README-EN](https://gitlab.igem.org/2025/software-tools/yau-china/-/blob/main/Handheld%20spectrometer/README.md?ref_type=heads)
+[Github](https://github.com/twy2020/Handheld-spectrometer)
 ## 1. 硬件组件清单
 
 请按以下清单准备搭建所需的各个模块：

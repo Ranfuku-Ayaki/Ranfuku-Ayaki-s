@@ -1,5 +1,6 @@
 # Smart Spectrometer System - Setup and Usage Guide
 [README-中文](https://gitlab.igem.org/2025/software-tools/yau-china/-/blob/main/Handheld%20spectrometer/README-CN.md?ref_type=heads)
+[Github](https://github.com/twy2020/Handheld-spectrometer)
 ## 1. Hardware Components List
 
 Please prepare the following modules required for setup according to this list:
