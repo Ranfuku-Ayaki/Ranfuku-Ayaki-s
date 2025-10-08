@@ -1,42 +1,60 @@
-CFS_BHDS_AS
-Curve Fitting Software Based on High-Dimensional Search and Azimuth Statistics. 
+# CFS_BHDS_AS
+Curve Fitting Software Based on High-Dimensional Search and Azimuth Statistics  
 
-Made by RanFuKu.(E-mail:shixiu_yakuchi0324@qq,com , 20251001)
+Developed by RanFuKu. (E-mail: shixiu_yakuchi0324@qq.com, 20251001)
 
-用途：基于湿实验数据的生物系统动态建模与参数优化
+## Purpose  
+Dynamic modeling and parameter optimization of biological systems based on wet experimental data  
 
-📦 目录结构
-├── CFS_BHDS_AS.Rdata  # 主系统（运行即启动）
-├── ODE files/                            # 模型ODE与默认参数
-├── Exp files/                            # 实验数据输入目录
-└── MODEL/                                # 模型结构图或说明
 
-🚀 快速开始
-1. 打开 CFS_BHDS_AS.Rproj（RStudio）
-2. 在工作台输入并运行（ctrl + Enter）：
+## 📦 Directory Structure  
+├── CFS_BHDS_AS.Rdata  # Main system (starts upon execution)  
+├── ODE files/          # Model ODEs and default parameters  
+├── Exp files/          # Directory for experimental data input  
+└── MODEL/              # Model structure diagrams or descriptions  
+
+
+## 🚀 Quick Start  
+1. Open **CFS_BHDS_AS.Rproj** (in RStudio)  
+2. Enter and run the following code in the console (press `ctrl + Enter`):  
+   ```r
    load("CFS_BHDS_AS.Rdata")
    CFS_BHDS_AS()
-3. 按提示输入实验时间点、变量名、测定值
-4. 结果将自动保存至 PBPP_RESULT/ 目录
+   ```  
+3. Follow the prompts to input experimental time points, variable names, and measured values  
+4. Results will be automatically saved to the **PBPP_RESULT/** directory  
 
-ℹ️提示
 
-1. CFS_BHDS_AS的每一次运行会尝试将预测值与测定值的总绝对误差比例接受阈值调到设定的阈值（BestTRD）之下后完成运行。
-2. SEM IS PDP的每一次运行会尝试纠正错误直到总绝对误差比例尽可能降低。到显示ℹ️⚠➡️🛑 时会尝试完成运行（但是该本次投入的参数与初始状态的拟合结果不可以再对Exp.xlsx进行更深的学习，且预测曲线仅能反映变化趋势，数值参考性不稳定，请调整ODE files，删除PBPP_RESULT，后重启SEM IS PDP），若失败会显示❌🔁 后重新分析。如果你想终止运行请使用Esc键。
-3. 当导入的ODE Files参数与初始状态是具有科学性的，那么CFS_BHDS_AS的运行成功率极高，而且预测曲线具有足够参考价值。
-4. 当导入的ODE Files参数与初始状态是被格式化（0~1的随机数）的，那么CFS_BHDS_AS的运行会尝试拟合到极限（例如总绝对误差比例为0.2后终止）。
-5. 如果你想换其他的ODE Files，请另存当前的PBPP_RESULT，并将原PBPP_RESULT清空。
-⚠注意
-1. Exp files内存放的文件应与ODE files存放的文件均处于同一服务。例如你测定的生物曲线包含了静默期与渐退，那么模型方程则应包括静默期与渐退的方程，否则运行结果无效甚至报错。
-2. Exp files内的数值运算受到计算机本身限制，会因某些运算结果过大或过小而失败（长时间持续显示ℹ️🔍🔁🔜 ）。当因这种情况而报错或陷入报错循环，请使用Esc键退出并调整ODE files，删除PBPP_RESULT，后重启CFS_BHDS_AS。可使用其他定量方法。例如测量菌浓度从OD600测定方法换成CFU计数法；或者是在模型方程中引入正确的量纲转换。虽然本系统支持分析无量纲模型方程，但如此得到的方程参数与初始状态也是无量纲的————它们对Exp.xlsx数据提供支持，对于其他实验测定值则具有相对参考价值。
-3. 退出系统时若弹出“是否保存空间映像”窗口，单击取消按钮即可。
-4. 若Exp.xlsx记录的数据次数对应的时间刻总数少于48，可能无法收敛。如果记录的数据次数对应的时间刻总数大于240，则更容易收敛得到良好结果。
-5. CFS_BHDS_AS系统可以反复学习同一个Exp.xlsx。每学习一次，分析耗时越少，拟合效果越好。但是不同的模型参数和不同的初始状态会让除过与测定项目同名的预测曲线之外的预测曲线图像形状变化。所以，在导入ODE files时请先尝试运行模型本身，避免系统中格式化操作带来的影响。
-6. 迭代优化预测结果曲面图绘制中，需要一定时间，打开也需要一定时间。
-7.系统会尝试模拟Exp.xlsx所有的数据，数据点越多越容易分析成功。如果只提供一两个数据点，系统调整的参数可能因不受足够的实验数据控制而产生过大或过小的值，导致计算耗时乃至不断提示“❌🔁 重试。。" 请调整ODE files，删除PBPP_RESULT，后重启CFS_BHDS_AS。 
-8.随着BestTRD（总绝对误差比例接受阈值）的降低，搜索耗时越长。效率较好的方法是观察BestTRD设0.06,0.05,0.04的变化，设0.03的话，耗时会成倍增加，当然，如果时间充裕可以如此做。相对而言，不妨试试0.04 至0.039的变化探索。0.04至0.03与0.03至0.02的探索耗时差距其实并不长）
-9.如果想备份学习数据，只需另存PBPP_RESULT，需要时放回原路径，重启CFS_BHDS_AS即可。
-10.CFS_BHDS_AS的耗时与你投入的ODE files和Exp.xlsx的复杂度与丰富度密切相关。以15个状态变量的双菌互作ODE模型为例，针对某菌浓度（0 ~ 480次时间刻测定）数据的拟合，总绝对误差比例从0.99降低至BestTRD = 0.05以下需要5分钟即可。
+## ℹ️ Tips  
 
-📧 技术支持
-如有问题，请联系：shixiu_yakuchi0324@qq.com
+1. Each run of CFS_BHDS_AS will attempt to reduce the total absolute error ratio between predicted values and measured values to below the set threshold (BestTRD) before completing execution.  
+2. Each run of SEM IS PDP will attempt to correct errors until the total absolute error ratio is minimized as much as possible. When the message **ℹ️⚠➡️🛑** is displayed, it will attempt to complete the run (however, the fitting results of the parameters and initial state input in this run can no longer be used for further learning of Exp.xlsx, and the predicted curve can only reflect the trend of change—its numerical reference value is unstable. Please adjust the ODE files, delete PBPP_RESULT, and restart SEM IS PDP). If it fails, **❌🔁** will be displayed and the analysis will restart. To terminate the run, press the `Esc` key.  
+3. If the parameters and initial state in the imported ODE Files are scientifically valid, the success rate of CFS_BHDS_AS operation is extremely high, and the predicted curve will have sufficient reference value.  
+4. If the parameters and initial state in the imported ODE Files are normalized (random numbers between 0 and 1), CFS_BHDS_AS will attempt to fit to the limit (e.g., terminate when the total absolute error ratio reaches 0.2).  
+5. If you want to use other ODE Files, please save the current PBPP_RESULT to another location and clear the original PBPP_RESULT directory.  
+
+
+## ⚠ Warnings  
+
+1. Files stored in Exp files and ODE files must be consistent in terms of system logic. For example, if the biological curve you measured includes a lag phase and a decline phase, the model equations must also include equations for the lag phase and decline phase—otherwise, the running results will be invalid or even cause errors.  
+2. The numerical calculation of files in Exp files is limited by the computer itself. The run may fail (with the message **ℹ️🔍🔁🔜** displayed continuously) if some calculation results are too large or too small. In case of errors or an error loop caused by this situation:  
+   - Press the `Esc` key to exit  
+   - Adjust the ODE files  
+   - Delete PBPP_RESULT  
+   - Restart CFS_BHDS_AS  
+   Alternative quantitative methods can be used (e.g., replacing the OD600 measurement method for bacterial concentration with the CFU counting method, or introducing correct dimensional conversion into the model equations). Although this system supports the analysis of dimensionless model equations, the obtained equation parameters and initial states will also be dimensionless—they are valid for the data in Exp.xlsx but only have relative reference value for other experimental measurements.  
+3. When exiting the system, if a window pops up asking "Do you want to save the workspace image?", click the **Cancel** button.  
+4. If the total number of time points corresponding to the number of data records in Exp.xlsx is less than 48, convergence may not be achieved. If the total number of time points is greater than 240, it will be easier to achieve convergence and obtain good results.  
+5. The CFS_BHDS_AS system can repeatedly learn the same Exp.xlsx file. Each additional learning iteration reduces analysis time and improves fitting performance. However, different model parameters and initial states will change the shape of predicted curves (except for those with the same name as the measured items). Therefore, before importing ODE files, please first try to run the model itself to avoid the impact of formatting operations in the system.  
+6. Drawing the surface plot of iterative optimization prediction results requires a certain amount of time, and opening the plot also takes time.  
+7. The system will attempt to simulate all data in Exp.xlsx. More data points increase the likelihood of successful analysis. If only one or two data points are provided, the parameters adjusted by the system may become excessively large or small due to insufficient experimental data constraints, resulting in prolonged calculation time or repeated "❌🔁 Retrying..." prompts. In this case:  
+   - Adjust the ODE files  
+   - Delete PBPP_RESULT  
+   - Restart CFS_BHDS_AS  
+8. As BestTRD (Total Absolute Error Ratio Acceptance Threshold) decreases, the search time increases. An efficient approach is to observe the changes when BestTRD is set to 0.06, 0.05, and 0.04. Setting BestTRD to 0.03 will double the time consumption—though this is feasible if time is sufficient. Relatively speaking, you may try exploring the change range between 0.04 and 0.039. In fact, the time difference between exploring 0.04 to 0.03 and 0.03 to 0.02 is not significant.  
+9. To back up learning data, simply save PBPP_RESULT to another location. When needed, place it back in the original path and restart CFS_BHDS_AS.  
+10. The time consumption of CFS_BHDS_AS is closely related to the complexity and richness of the input ODE files and Exp.xlsx. For example, for a 15-state-variable ODE model of dual-bacteria interaction, fitting the data of a certain bacterial concentration (measured at 0 ~ 480 time points) and reducing the total absolute error ratio from 0.99 to below BestTRD = 0.05 takes only 5 minutes.  
+
+
+## 📧 Technical Support  
+For any questions, please contact: shixiu_yakuchi0324@qq.com
