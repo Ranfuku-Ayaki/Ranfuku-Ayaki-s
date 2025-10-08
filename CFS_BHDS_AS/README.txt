@@ -1,4 +1,5 @@
 # CFS_BHDS_AS
+The current language version of this software is "Chinese". Please use this software with translation tools.
 Curve Fitting Software Based on High-Dimensional Search and Azimuth Statistics  
 
 Developed by RanFuKu. (E-mail: shixiu_yakuchi0324@qq.com, 20251001)
